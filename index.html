@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Éveil Montessori · 12–24 mois</title>
+  <style>
+    /* ── Variables ─────────────────────────────────────────── */
+    :root {
+      --sage:    #b8d4c8;
+      --sage-lt: #daeee7;
+      --peach:   #f5c9a8;
+      --peach-lt:#fde8d5;
+      --lavender:#c9c0e0;
+      --lav-lt:  #e8e3f5;
+      --yellow:  #f0e0a0;
+      --yel-lt:  #faf3d0;
+      --sky:     #a8cfe0;
+      --sky-lt:  #d5eaf5;
+      --rose:    #e8b4c0;
+      --rose-lt: #f7dde4;
+
+      --text:    #3d3530;
+      --text-lt: #7a6e68;
+      --white:   #fdfcfb;
+      --border:  #e8e0d8;
+
+      --radius:  16px;
+      --shadow:  0 4px 20px rgba(100,80,60,.08);
+    }
+
+    /* ── Reset ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Georgia', Georgia, serif;
+      background: #f9f5f0;
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── Header ─────────────────────────────────────────────── */
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 24px 20px;
+      text-align: center;
+    }
+    header .leaf { font-size: 2rem; display: block; margin-bottom: 6px; }
+    header h1 {
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      font-weight: normal;
+      letter-spacing: .02em;
+      color: var(--text);
+    }
+    header p {
+      margin-top: 6px;
+      font-size: .9rem;
+      color: var(--text-lt);
+      font-style: italic;
+    }
+
+    /* ── Month navigation ──────────────────────────────────── */
+    nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .nav-inner {
+      display: flex;
+      gap: 8px;
+      min-width: max-content;
+      margin: 0 auto;
+      justify-content: center;
+    }
+    .nav-btn {
+      border: 2px solid var(--border);
+      background: var(--white);
+      border-radius: 50px;
+      padding: 7px 16px;
+      font-size: .82rem;
+      font-family: inherit;
+      cursor: pointer;
+      color: var(--text-lt);
+      transition: all .2s;
+      white-space: nowrap;
+    }
+    .nav-btn:hover { border-color: var(--sage); color: var(--text); }
+    .nav-btn.active {
+      color: var(--text);
+      border-color: transparent;
+      font-weight: bold;
+    }
+
+    /* ── Main layout ───────────────────────────────────────── */
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 60px;
+    }
+
+    /* ── Month card ────────────────────────────────────────── */
+    .month-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: none;
+      animation: fadeUp .35s ease;
+    }
+    .month-card.visible { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Card header ───────────────────────────────────────── */
+    .card-header {
+      padding: 32px 36px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-header .badge {
+      display: inline-block;
+      font-size: .75rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 50px;
+      margin-bottom: 12px;
+      font-family: sans-serif;
+    }
+    .card-header h2 {
+      font-size: clamp(1.3rem, 3vw, 1.8rem);
+      font-weight: normal;
+      margin-bottom: 8px;
+    }
+    .card-header .subtitle {
+      color: var(--text-lt);
+      font-style: italic;
+      font-size: .95rem;
+      line-height: 1.5;
+    }
+
+    /* ── Card sections ─────────────────────────────────────── */
+    .card-body { padding: 28px 36px 36px; display: grid; gap: 24px; }
+
+    .section-title {
+      font-size: .72rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--text-lt);
+      font-family: sans-serif;
+      margin-bottom: 12px;
+    }
+
+    /* development strip */
+    .dev-strip {
+      background: var(--yel-lt);
+      border-radius: 12px;
+      padding: 20px 24px;
+      border-left: 4px solid var(--yellow);
+    }
+    .dev-strip ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .dev-strip li { font-size: .93rem; line-height: 1.55; padding-left: 20px; position: relative; }
+    .dev-strip li::before { content: "◦"; position: absolute; left: 0; color: #c8a030; }
+
+    /* tips */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .tip-card {
+      border-radius: 12px;
+      padding: 16px 18px;
+      font-size: .9rem;
+      line-height: 1.5;
+      position: relative;
+      padding-left: 38px;
+    }
+    .tip-card .icon {
+      position: absolute;
+      left: 14px;
+      top: 15px;
+      font-size: 1rem;
+    }
+
+    /* games */
+    .games-list { display: flex; flex-direction: column; gap: 14px; }
+    .game-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+    .game-emoji { font-size: 1.4rem; flex-shrink: 0; margin-top: 1px; }
+    .game-content {}
+    .game-name { font-weight: bold; font-size: .95rem; margin-bottom: 3px; }
+    .game-desc { font-size: .87rem; color: var(--text-lt); line-height: 1.5; }
+
+    /* ── Responsive ─────────────────────────────────────────── */
+    @media (max-width: 600px) {
+      .card-header, .card-body { padding-left: 20px; padding-right: 20px; }
+      .tips-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── Footer ─────────────────────────────────────────────── */
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: .8rem;
+      color: var(--text-lt);
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <span class="leaf">🌿</span>
+  <h1>Éveil Montessori</h1>
+  <p>Fiches mensuelles pour accompagner votre enfant de 12 à 24 mois</p>
+</header>
+
+<nav>
+  <div class="nav-inner" id="nav"></div>
+</nav>
+
+<main id="cards"></main>
+
+<footer>Inspiré de la pédagogie Maria Montessori · Suivre le rythme naturel de l'enfant</footer>
+
+<script>
+/* ── Palette cycling ─────────────────────────────────────── */
+const palettes = [
+  { badge: '#b8d4c8', badgeBg: '#daeee7', strip: '#b8d4c8', tipBg: '#daeee7', gameBg: '#eef7f3' },
+  { badge: '#d4a8c8', badgeBg: '#f0dcea', strip: '#d4a8c8', tipBg: '#f0dcea', gameBg: '#f8eef5' },
+  { badge: '#f5c9a8', badgeBg: '#fde8d5', strip: '#f5c9a8', tipBg: '#fde8d5', gameBg: '#fef5ee' },
+  { badge: '#a8cfe0', badgeBg: '#d5eaf5', strip: '#a8cfe0', tipBg: '#d5eaf5', gameBg: '#ecf5fa' },
+  { badge: '#c9c0e0', badgeBg: '#e8e3f5', strip: '#c9c0e0', tipBg: '#e8e3f5', gameBg: '#f4f1fb' },
+  { badge: '#e8c0b0', badgeBg: '#f8e4d8', strip: '#e8c0b0', tipBg: '#f8e4d8', gameBg: '#fdf0ea' },
+];
+
+/* ── Content data ────────────────────────────────────────── */
+const months = [
+  {
+    age: 12,
+    title: "12 mois — Les premiers pas",
+    subtitle: "L'enfant découvre la verticalité et explore le monde avec ses mains.",
+    dev: [
+      "Marche avec appui ou fait ses premiers pas seul",
+      "Dit 2 à 5 mots simples (mama, papa, non…)",
+      "Comprend des consignes simples accompagnées de gestes",
+      "Pointe du doigt pour attirer l'attention",
+      "Imite les gestes et expressions du visage",
+    ],
+    tips: [
+      { icon: "🦶", text: "Laissez marcher pieds nus sur différentes surfaces pour développer la proprioception." },
+      { icon: "🤲", text: "Proposez des objets à textures variées : bois, tissu doux, paille tressée." },
+      { icon: "👁️", text: "Nommez chaque objet et action calmement, sans surtitrer les émotions." },
+      { icon: "🏠", text: "Aménagez un espace sécurisé au sol pour l'exploration libre." },
+    ],
+    games: [
+      { emoji: "📦", name: "Boîte permanente", desc: "Faites glisser une balle dans un trou et la regarder réapparaître. Concept de permanence de l'objet." },
+      { emoji: "🪨", name: "Panier des trésors", desc: "Un panier en osier rempli d'objets du quotidien (cuillère en bois, brosse, éponge). L'enfant explore librement avec ses sens." },
+      { emoji: "📚", name: "Livres en tissu", desc: "Des livres à manipuler, à mâcher, à ouvrir. Privilégiez des images simples et réalistes." },
+      { emoji: "🪆", name: "Anneaux à empiler", desc: "Empiler et retirer les anneaux renforce la coordination main-œil et la compréhension des tailles." },
+    ],
+  },
+  {
+    age: 13,
+    title: "13 mois — L'explorateur actif",
+    subtitle: "La marche se consolide et la curiosité pour les mécanismes s'éveille.",
+    dev: [
+      "Marche de façon de plus en plus assurée",
+      "Exploration intense : vide, remplit, ouvre, ferme",
+      "Compréhension du langage progresse rapidement",
+      "Imite les actions différées (refait quelque chose vu plus tôt)",
+      "Commence à utiliser des objets comme outils",
+    ],
+    tips: [
+      { icon: "🚪", text: "Sécurisez quelques tiroirs bas et laissez-les accessibles pour vider/remplir librement." },
+      { icon: "💧", text: "Proposez régulièrement des activités avec de l'eau dans un bac peu profond." },
+      { icon: "🗣️", text: "Lisez ensemble chaque jour, même 5 minutes. Le rituel compte autant que le contenu." },
+      { icon: "✋", text: "Évitez de guider la main : laissez l'enfant trouver sa propre solution." },
+    ],
+    games: [
+      { emoji: "🧺", name: "Vider et remplir", desc: "Un panier et des cubes en bois. Vider, remplir, retourner : une activité simple infiniment répétée." },
+      { emoji: "🫙", name: "Boîtes gigognes", desc: "Des boîtes de tailles différentes à emboîter ou à empiler. Développe la logique spatiale." },
+      { emoji: "💧", name: "Transvasement d'eau", desc: "Deux petits récipients et une éponge. Transférer l'eau d'un contenant à l'autre avec concentration." },
+      { emoji: "🪵", name: "Jouets en bois simples", desc: "Cylindres à enfoncer, planches à texture. Favorisez le bois naturel au plastique." },
+    ],
+  },
+  {
+    age: 14,
+    title: "14 mois — Le bricoleur",
+    subtitle: "L'enfant comprend les mécanismes de cause à effet et affine sa motricité fine.",
+    dev: [
+      "Grimpe sur les meubles bas avec détermination",
+      "Fait des tours de 2–3 cubes avant qu'elles ne tombent",
+      "Comprend le mot « non » mais le teste volontiers",
+      "Montre de l'intérêt pour les encastrements simples",
+      "Autonomie dans l'alimentation : veut tenir la cuillère",
+    ],
+    tips: [
+      { icon: "🧗", text: "Prévoyez un coussin ferme ou une petite marche pour satisfaire le besoin de grimper en sécurité." },
+      { icon: "🍽️", text: "Laissez l'enfant se salir en mangeant seul : c'est une étape nécessaire à l'autonomie." },
+      { icon: "🔇", text: "Réduisez les distractions lors des activités : pas de musique de fond ni d'écran." },
+      { icon: "🔁", text: "La répétition est un signe d'apprentissage, pas d'ennui. Respectez-la." },
+    ],
+    games: [
+      { emoji: "⭕", name: "Encastrement rond", desc: "Un seul trou de forme ronde pour commencer. La réussite renforce la confiance en soi." },
+      { emoji: "🧊", name: "Tour de cubes", desc: "Construire et renverser. La chute fait autant partie du jeu que la construction." },
+      { emoji: "🥄", name: "Repas autonome", desc: "Une cuillère, un bol à ventouse, des aliments adaptés. Un apprentissage sensoriel et moteur." },
+      { emoji: "🎵", name: "Hochets et tambourins", desc: "Produire du son par son action propre. Privilégiez les instruments à son naturel (bois, métal doux)." },
+    ],
+  },
+  {
+    age: 15,
+    title: "15 mois — Le communicant",
+    subtitle: "Le langage explose et l'enfant cherche à tout désigner.",
+    dev: [
+      "Marche seul avec assurance, commence à courir",
+      "Pointe du doigt avec intention (donne, montre, demande)",
+      "Vocabulaire de 5 à 20 mots selon les enfants",
+      "Comprend et exécute des consignes simples",
+      "Intérêt pour les livres avec images réalistes",
+    ],
+    tips: [
+      { icon: "📖", text: "Nommez ce que vous faites ensemble : « Je mets les carottes dans le bol. »" },
+      { icon: "🌳", text: "Promenades lentes en nature : laissez l'enfant s'arrêter, toucher, observer." },
+      { icon: "🚫", text: "Évitez les jouets qui parlent ou font de la musique à la place de l'enfant." },
+      { icon: "👌", text: "Valorisez les tentatives, pas seulement les réussites : « Tu essaies de mettre ta chaussure ! »" },
+    ],
+    games: [
+      { emoji: "🧩", name: "Puzzle 2–3 pièces", desc: "Des puzzles en bois avec poignées. Images simples et réalistes (animaux, fruits)." },
+      { emoji: "🧺", name: "Transporter des objets", desc: "Un petit panier à porter d'une pièce à l'autre. Développe la force, l'équilibre et le sens des responsabilités." },
+      { emoji: "🎨", name: "Peinture aux doigts", desc: "Sur papier grand format au sol. Peintures naturelles (base carotte, betterave). Liberté totale." },
+      { emoji: "📚", name: "Lectures quotidiennes", desc: "Même livre plusieurs fois : la répétition rassure et ancre le vocabulaire." },
+    ],
+  },
+  {
+    age: 16,
+    title: "16 mois — Le sensoriel",
+    subtitle: "Les sens sont en plein éveil ; l'enfant a besoin de matières, de textures, de sons.",
+    dev: [
+      "Court, monte les marches avec aide, lance une balle",
+      "Vocabulaire continue de croître rapidement",
+      "Trie par taille intuitivement",
+      "Jeu encore solitaire mais intérêt pour les autres enfants",
+      "Période sensible pour l'ordre : même place, même rituel",
+    ],
+    tips: [
+      { icon: "🌾", text: "Proposez des bacs sensoriels : farine de maïs, pâtes crues, sable fin, riz soufflé." },
+      { icon: "📦", text: "Un espace de jeu fixe et ordonné aide l'enfant à s'y retrouver seul." },
+      { icon: "🌡️", text: "Variez les températures : eau froide, eau tiède, tissu frais, coussin chaud." },
+      { icon: "🐌", text: "Ralentissez : montrez les gestes lentement, sans parler, pour qu'il puisse imiter." },
+    ],
+    games: [
+      { emoji: "🌾", name: "Bac sensoriel", desc: "Un bac plat avec de la farine ou du sable. Ajoutez une petite cuillère, un tamis, des moules." },
+      { emoji: "🔩", name: "Visser / dévisser", desc: "Des couvercles de bocaux de tailles différentes. Renforce la motricité fine et la coordination." },
+      { emoji: "🎨", name: "Tri de couleurs", desc: "Pompons colorés et petits bols de même couleur. Nommez les couleurs simplement." },
+      { emoji: "🎶", name: "Instruments naturels", desc: "Des cailloux dans une boîte en métal, des graines dans un tube. Créez des sons ensemble." },
+    ],
+  },
+  {
+    age: 17,
+    title: "17 mois — Le faiseur",
+    subtitle: "L'enfant imite les adultes avec précision et veut participer à la vie réelle.",
+    dev: [
+      "Jeu symbolique émerge (fait semblant de téléphoner, de dormir)",
+      "Comprend des consignes en deux étapes",
+      "Commence à empiler plus de 4–5 cubes",
+      "Montre de l'empathie (console un enfant qui pleure)",
+      "Peut aider à ranger quand c'est ritualisé",
+    ],
+    tips: [
+      { icon: "🧹", text: "Initiez aux petites tâches ménagères : essuyer, arroser, tenir une brosse." },
+      { icon: "🪴", text: "Arroser les plantes ensemble est une activité concentrante et responsabilisante." },
+      { icon: "🪞", text: "Nommez les émotions calmement : « Tu es fâché parce que… » sans minimiser." },
+      { icon: "🎭", text: "Mettez à disposition des accessoires de jeu symbolique : foulards, chapeaux, poupée." },
+    ],
+    games: [
+      { emoji: "🍽️", name: "Petite dinette réelle", desc: "De vrais petits ustensiles (cuillère à café, bol de bois). Les objets « pour de faux » intéressent moins." },
+      { emoji: "🪴", name: "Arroser les plantes", desc: "Un petit arrosoir adapté et des plantes robustes. Rituel du matin idéal." },
+      { emoji: "👕", name: "Plier le linge", desc: "Des chiffons carrés à plier (pas besoin de perfection). Apprécie la participation réelle." },
+      { emoji: "🧹", name: "Petit balai-brosse", desc: "Un balai à sa taille pour balayer les miettes. Fierté de rendre service." },
+    ],
+  },
+  {
+    age: 18,
+    title: "18 mois — La grande crise",
+    subtitle: "Pic d'autonomie et de frustration : une étape normale et nécessaire.",
+    dev: [
+      "Crise développementale liée au besoin d'affirmation de soi",
+      "Dit « non » et s'oppose, même à ce qu'il aime",
+      "Marche assurée, commence à sauter sur deux pieds",
+      "Vocabulaire de 20 à 50 mots",
+      "Grande sensibilité aux transitions et aux changements de routine",
+    ],
+    tips: [
+      { icon: "🧘", text: "Restez calme et constant : votre régulation émotionnelle est son meilleur modèle." },
+      { icon: "⚖️", text: "Offrez des choix simples : « Tu veux le chapeau rouge ou le vert ? »" },
+      { icon: "⏰", text: "Anticipez les transitions : « Dans cinq minutes on range et on va manger. »" },
+      { icon: "❤️", text: "Derrière l'opposition se cache une demande de connexion. Cherchez le lien." },
+    ],
+    games: [
+      { emoji: "📄", name: "Déchirer du papier", desc: "Du papier de soie ou journal. Déchirer est libérateur et développe la motricité fine." },
+      { emoji: "🌀", name: "Gommettes libres", desc: "Un plateau et des gommettes de couleur. Coller où et comme il veut." },
+      { emoji: "🎨", name: "Plateau d'activité", desc: "Un plateau bois avec une activité simple installée à l'avance : enrouler, transvaser, trier." },
+      { emoji: "🏊", name: "Bain sensoriel prolongé", desc: "Laissez plus de temps dans le bain avec des petits contenants, un entonnoir, une éponge." },
+    ],
+  },
+  {
+    age: 19,
+    title: "19 mois — L'imitateur",
+    subtitle: "L'enfant reproduit le monde des adultes avec une précision croissante.",
+    dev: [
+      "Imite les activités domestiques avec concentration",
+      "Vocabulaire qui double rapidement",
+      "Associe deux mots (encore lait, papa parti)",
+      "Mémoire à long terme se développe",
+      "Joue seul pendant de courts instants",
+    ],
+    tips: [
+      { icon: "🍳", text: "Incluez l'enfant dans la préparation des repas : laver, mélanger, déposer." },
+      { icon: "📐", text: "Préparez l'activité à l'avance sur un plateau : tout est déjà là, prêt à l'emploi." },
+      { icon: "🎯", text: "Proposez une activité à la fois. Trop de choix paralyse." },
+      { icon: "🔊", text: "Parlez peu mais bien : phrases courtes, vocabulaire précis." },
+    ],
+    games: [
+      { emoji: "🥦", name: "Laver les légumes", desc: "Un bac d'eau, des légumes robustes, une petite brosse. Concentré et utile." },
+      { emoji: "🫙", name: "Remplir et transférer", desc: "Cuillère et deux bols. Transférer des pâtes ou lentilles d'un bol à l'autre." },
+      { emoji: "🎨", name: "Pâte à modeler naturelle", desc: "Pâte à sel ou argile naturelle. Presser, rouler, aplatir : motricité fine intense." },
+      { emoji: "🧺", name: "Trier le linge par couleur", desc: "Chaussettes colorées à associer. Un jeu logique ancré dans le réel." },
+    ],
+  },
+  {
+    age: 20,
+    title: "20 mois — Le logicien",
+    subtitle: "La pensée catégorielle s'éveille : l'enfant trie, classe, ordonne.",
+    dev: [
+      "Commence à trier spontanément par couleur ou forme",
+      "Mémoire plus développée : retrouve un objet caché",
+      "Comprend les notions de grand / petit, plein / vide",
+      "Intérêt pour les puzzles simples",
+      "Jeu à côté des autres enfants (pas encore avec)",
+    ],
+    tips: [
+      { icon: "🧩", text: "Proposez des puzzles 4–6 pièces avec encoches. Laissez faire seul, même si c'est long." },
+      { icon: "📚", text: "Nommez les formes et couleurs naturellement dans la vie quotidienne." },
+      { icon: "😊", text: "Nommez et validez les émotions : un enfant compris se régule mieux." },
+      { icon: "🔄", text: "Routines stables matin et soir : elles libèrent l'énergie pour apprendre." },
+    ],
+    games: [
+      { emoji: "🔵", name: "Tri de couleurs", desc: "Feutres bouchon colorés et petits pots de même couleur. Simple, satisfaisant, concentrant." },
+      { emoji: "🧩", name: "Puzzle 4–6 pièces", desc: "Images d'animaux ou de fruits familiers. Le bois est plus agréable que le carton." },
+      { emoji: "🫣", name: "Cache-cache objet", desc: "Cachez un jouet sous un foulard devant lui. La permanence de l'objet se consolide." },
+      { emoji: "🌊", name: "Jeu de transvasement", desc: "Eau colorée et pipettes. Remplir, vider, observer : concentration naturelle." },
+    ],
+  },
+  {
+    age: 21,
+    title: "21 mois — Le communicant avancé",
+    subtitle: "Les phrases s'allongent et le sens de l'autonomie se renforce.",
+    dev: [
+      "Phrases de 2 à 3 mots régulièrement",
+      "Comprend des histoires simples et peut les résumer à sa façon",
+      "Autonomie croissante dans l'habillage et la toilette",
+      "Mémoire épisodique : se souvient d'événements passés",
+      "Jeu symbolique de plus en plus élaboré",
+    ],
+    tips: [
+      { icon: "👕", text: "Installez un crochet à sa hauteur pour raccrocher son manteau seul." },
+      { icon: "🪑", text: "Adaptez l'environnement à sa taille : tabouret, marchepied, petite table." },
+      { icon: "🌿", text: "Petites responsabilités régulières : nourrir le poisson, arroser la plante." },
+      { icon: "✏️", text: "Proposez dessin libre sans modèle à suivre. Jamais « c'est quoi ? » — juste « tu dessines ! »" },
+    ],
+    games: [
+      { emoji: "👟", name: "S'habiller seul", desc: "Vêtements faciles (velcro, larges) sur un cintre à hauteur d'enfant. La fierté est immense." },
+      { emoji: "💧", name: "Verser un liquide", desc: "Petite carafe et son verre à sa taille. S'entraîner à se verser de l'eau." },
+      { emoji: "🖍️", name: "Dessin libre", desc: "Grand papier, crayons de cire épais. Liberté totale, sans consigne." },
+      { emoji: "🧩", name: "Puzzles 6 pièces", desc: "Images réalistes. Puzzles-cadres en bois avec pièces épaisses." },
+    ],
+  },
+  {
+    age: 22,
+    title: "22 mois — Le social",
+    subtitle: "L'enfant observe les autres enfants et commence à interagir.",
+    dev: [
+      "Joue à côté des autres, parfois avec (jeu associatif naissant)",
+      "Imitation différée très précise",
+      "Comprend les règles simples et les accepte mieux",
+      "Intérêt pour la nature et les petits animaux",
+      "Début de conscience des règles sociales",
+    ],
+    tips: [
+      { icon: "🌱", text: "Passez du temps en nature : observer, toucher, sentir des éléments naturels." },
+      { icon: "🎵", text: "Musique et danse libres : le corps a besoin de s'exprimer." },
+      { icon: "📚", text: "Réduisez le nombre de jouets disponibles : moins d'objets = plus de concentration." },
+      { icon: "🤝", text: "Organisez des temps de jeu libre avec d'autres enfants, sans intervention adulte." },
+    ],
+    games: [
+      { emoji: "🏖️", name: "Sable et eau en extérieur", desc: "Le grand classique Montessori : construire, verser, creuser. Riche d'apprentissages." },
+      { emoji: "🍃", name: "Explorer la nature", desc: "Ramasser des feuilles, des cailloux, des bâtons. Constituer une collection naturelle." },
+      { emoji: "🎶", name: "Danse libre", desc: "Musique du monde, instruments simples. Le corps, premier outil de connaissance." },
+      { emoji: "🔨", name: "Atelier créatif naturel", desc: "Glands, feuilles, argile : créer sans modèle avec des matériaux du jardin." },
+    ],
+  },
+  {
+    age: 23,
+    title: "23 mois — Le chercheur",
+    subtitle: "Le « pourquoi » pointe son nez : l'enfant veut comprendre le monde.",
+    dev: [
+      "Questions fréquentes (pas encore « pourquoi » mais « ça ? »)",
+      "Comprend la relation de cause à effet",
+      "Patience et concentration plus longues",
+      "Intérêt pour les nombres et les lettres de son prénom",
+      "Grande sensibilité aux injustices perçues",
+    ],
+    tips: [
+      { icon: "🌱", text: "Semez quelques graines ensemble : observer la croissance est un apprentissage complet." },
+      { icon: "🍳", text: "Intégrez l'enfant à la cuisine : mélanger, écraser, verser des ingrédients." },
+      { icon: "🔍", text: "Répondez aux questions avec simplicité et vérité. Pas besoin de tout expliquer." },
+      { icon: "🏡", text: "Promenade lente dans le quartier : nommer ce qu'on voit, observer les changements." },
+    ],
+    games: [
+      { emoji: "🌱", name: "Jardinage", desc: "Semer des radis ou du cresson. Observer, arroser, attendre : patience et émerveillement." },
+      { emoji: "👨‍🍳", name: "Cuisine simple", desc: "Écraser des bananes, mélanger des ingrédients. Un apprentissage sensoriel et fonctionnel." },
+      { emoji: "🏗️", name: "Construction de tours", desc: "Blocs en bois brut, grands Kapla. Construire haut, équilibrer, recommencer." },
+      { emoji: "🐛", name: "Observation du vivant", desc: "Une loupe, un insecte, une feuille. Observer sans toucher, puis relâcher." },
+    ],
+  },
+  {
+    age: 24,
+    title: "24 mois — Le grand enfant",
+    subtitle: "Deux ans : une étape clé. Le langage, l'imaginaire et l'autonomie fleurissent.",
+    dev: [
+      "Vocabulaire de 200 à 300 mots, phrases complètes",
+      "Jeu symbolique élaboré (histoires, scénarios)",
+      "Comprend les consignes complexes en 3 étapes",
+      "Début de la pensée abstraite et des questions « pourquoi »",
+      "Autonomie dans les soins : se lave les mains, met ses chaussures",
+    ],
+    tips: [
+      { icon: "📖", text: "Racontez des histoires en images sans texte : laissez l'enfant inventer le récit." },
+      { icon: "🏅", text: "Valorisez l'effort et non le résultat : « Tu as vraiment persisté ! » plutôt que « Bravo ! »" },
+      { icon: "🔑", text: "Donnez de vraies petites responsabilités : mettre le couvert, ranger les chaussures." },
+      { icon: "🌍", text: "Parlez du monde réel avec des livres documentaires simples (animaux, planète)." },
+    ],
+    games: [
+      { emoji: "📸", name: "Album photo", desc: "Un album de photos de famille à feuilleter et commenter. Renforce mémoire et langage." },
+      { emoji: "🧩", name: "Puzzle 8–12 pièces", desc: "Puzzles bois avec images réalistes. La persévérance face à la difficulté se construit ici." },
+      { emoji: "🎭", name: "Jeu de rôle", desc: "Médecin, cuisiner, voyager. Accessoires simples et réels. L'imaginaire structure la pensée." },
+      { emoji: "🌍", name: "Livres documentaires", desc: "Animaux du monde, nature, corps humain. Des images réalistes, pas de dessins stylisés." },
+    ],
+  },
+];
+
+/* ── Build UI ────────────────────────────────────────────── */
+const nav   = document.getElementById('nav');
+const cards = document.getElementById('cards');
+let activeIdx = 0;
+
+months.forEach((m, i) => {
+  const p = palettes[i % palettes.length];
+
+  /* nav button */
+  const btn = document.createElement('button');
+  btn.className = 'nav-btn' + (i === 0 ? ' active' : '');
+  btn.textContent = m.age + ' mois';
+  btn.style.setProperty('--active-bg', p.badge);
+  if (i === 0) applyActiveStyle(btn, p);
+  btn.addEventListener('click', () => activate(i));
+  nav.appendChild(btn);
+
+  /* card */
+  const card = document.createElement('div');
+  card.className = 'month-card' + (i === 0 ? ' visible' : '');
+  card.innerHTML = `
+    <div class="card-header" style="background:${p.badgeBg}">
+      <span class="badge" style="background:${p.badge};color:#3d3530">${m.age} mois</span>
+      <h2>${m.title.split('—')[1].trim()}</h2>
+      <p class="subtitle">${m.subtitle}</p>
+    </div>
+    <div class="card-body">
+      <div>
+        <p class="section-title">Développement de l'enfant</p>
+        <div class="dev-strip">
+          <ul>${m.dev.map(d => `<li>${d}</li>`).join('')}</ul>
+        </div>
+      </div>
+      <div>
+        <p class="section-title">Conseils Montessori</p>
+        <div class="tips-grid">
+          ${m.tips.map(t => `
+            <div class="tip-card" style="background:${p.tipBg}">
+              <span class="icon">${t.icon}</span>
+              ${t.text}
+            </div>`).join('')}
+        </div>
+      </div>
+      <div>
+        <p class="section-title">Suggestions de jeux</p>
+        <div class="games-list">
+          ${m.games.map(g => `
+            <div class="game-item" style="background:${p.gameBg}">
+              <span class="game-emoji">${g.emoji}</span>
+              <div class="game-content">
+                <div class="game-name">${g.name}</div>
+                <div class="game-desc">${g.desc}</div>
+              </div>
+            </div>`).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+  cards.appendChild(card);
+});
+
+function applyActiveStyle(btn, p) {
+  btn.style.background = p.badge;
+  btn.style.borderColor = p.badge;
+  btn.style.color = '#3d3530';
+}
+function clearActiveStyle(btn) {
+  btn.style.background = '';
+  btn.style.borderColor = '';
+  btn.style.color = '';
+}
+
+function activate(idx) {
+  const allBtns  = nav.querySelectorAll('.nav-btn');
+  const allCards = cards.querySelectorAll('.month-card');
+
+  allBtns[activeIdx].classList.remove('active');
+  clearActiveStyle(allBtns[activeIdx]);
+  allCards[activeIdx].classList.remove('visible');
+
+  activeIdx = idx;
+  allBtns[idx].classList.add('active');
+  applyActiveStyle(allBtns[idx], palettes[idx % palettes.length]);
+  allCards[idx].classList.add('visible');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
